@@ -1,0 +1,163 @@
+[tasks.install-llvm-tools]
+install_crate = { rustup_component_name = "llvm-tools" }
+
+[tasks.flip-link]
+install_crate = { crate_name = "flip-link", binary = "flip-link", test_arg = ["-h"] }
+
+[tasks.build]
+command = "cargo"
+args = ["build", "--release"]
+dependencies = ["install-llvm-tools", "flip-link"]
+
+[tasks.objcopy-central]
+install_crate = { crate_name = "cargo-binutils", binary = "cargo", test_arg = [
+  "objcopy",
+  "--help",
+] }
+command = "cargo"
+args = [
+  "objcopy",
+  "--release",
+  "--bin",
+  "central",
+  "--",
+  "-O",
+  "ihex",
+  "rmk-sweep-central.hex",
+]
+dependencies = ["build"]
+
+[tasks.objcopy-peripheral-left]
+install_crate = { crate_name = "cargo-binutils", binary = "cargo", test_arg = [
+  "objcopy",
+  "--help",
+] }
+command = "cargo"
+args = [
+  "objcopy",
+  "--release",
+  "--bin",
+  "peripheral-left",
+  "--",
+  "-O",
+  "ihex",
+  "rmk-sweep-peripheral-left.hex",
+]
+dependencies = ["build"]
+
+[tasks.objcopy-peripheral-right]
+install_crate = { crate_name = "cargo-binutils", binary = "cargo", test_arg = [
+  "objcopy",
+  "--help",
+] }
+command = "cargo"
+args = [
+  "objcopy",
+  "--release",
+  "--bin",
+  "peripheral-right",
+  "--",
+  "-O",
+  "ihex",
+  "rmk-sweep-peripheral-right.hex",
+]
+dependencies = ["build"]
+
+[tasks.bin-central]
+command = "cargo"
+args = [
+  "objcopy",
+  "--release",
+  "--bin",
+  "central",
+  "--",
+  "-O",
+  "binary",
+  "rmk-sweep-central.bin",
+]
+dependencies = ["build"]
+
+[tasks.bin-peripheral-left]
+command = "cargo"
+args = [
+  "objcopy",
+  "--release",
+  "--bin",
+  "peripheral-left",
+  "--",
+  "-O",
+  "binary",
+  "rmk-sweep-peripheral-left-bin",
+]
+dependencies = ["build"]
+
+[tasks.bin-peripheral-right]
+command = "cargo"
+args = [
+  "objcopy",
+  "--release",
+  "--bin",
+  "peripheral-right",
+  "--",
+  "-O",
+  "binary",
+  "rmk-sweep-peripheral-right-bin",
+]
+dependencies = ["build"]
+
+[tasks.bin]
+dependencies = ["bin-central", "bin-peripheral-left", "bin-peripheral-right"]
+
+[tasks.uf2-central]
+install_crate = { crate_name = "cargo-hex-to-uf2", binary = "cargo", test_arg = [
+  "hex-to-uf2",
+  "--help",
+] }
+command = "cargo"
+args = [
+  "hex-to-uf2",
+  "--input-path",
+  "rmk-sweep-central.hex",
+  "--output-path",
+  "rmk-sweep-central.uf2",
+  "--family",
+  "nrf52840",
+]
+dependencies = ["objcopy-central"]
+
+[tasks.uf2-peripheral-left]
+install_crate = { crate_name = "cargo-hex-to-uf2", binary = "cargo", test_arg = [
+  "hex-to-uf2",
+  "--help",
+] }
+command = "cargo"
+args = [
+  "hex-to-uf2",
+  "--input-path",
+  "rmk-sweep-peripheral-left.hex",
+  "--output-path",
+  "rmk-sweep-peripheral-left.uf2",
+  "--family",
+  "nrf52840",
+]
+dependencies = ["objcopy-peripheral-left"]
+
+[tasks.uf2-peripheral-right]
+install_crate = { crate_name = "cargo-hex-to-uf2", binary = "cargo", test_arg = [
+  "hex-to-uf2",
+  "--help",
+] }
+command = "cargo"
+args = [
+  "hex-to-uf2",
+  "--input-path",
+  "rmk-sweep-peripheral-right.hex",
+  "--output-path",
+  "rmk-sweep-peripheral-right.uf2",
+  "--family",
+  "nrf52840",
+]
+dependencies = ["objcopy-peripheral-right"]
+
+[tasks.uf2]
+dependencies = ["uf2-central", "uf2-peripheral-left", "uf2-peripheral-right"]
