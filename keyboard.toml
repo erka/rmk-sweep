@@ -94,6 +94,8 @@ rows = 4
 cols = 5
 row_offset = 0
 col_offset = 0
+
+[split.peripheral.battery]
 # nice!nano battery measurement
 battery_adc_pin = "P0_04"
 adc_divider_measured = 2000
@@ -115,6 +117,8 @@ rows = 4
 cols = 5
 row_offset = 0
 col_offset = 5
+
+[split.peripheral.battery]
 # nice!nano battery measurement
 battery_adc_pin = "P0_04"
 adc_divider_measured = 2000
@@ -131,8 +135,8 @@ direct_pins = [
 ]
 
 [rmk]
-split_peripherals_num = 2
-ble_profiles_num = 6
+num_split_peripherals = 2
+num_ble_profiles = 6
 
 [storage]
 enabled = true
