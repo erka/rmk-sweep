@@ -39,11 +39,13 @@ nrf-sdc = {
 }
 rmk = {
   version = "0.9",
+  default-features = false,
   features = [
     "adafruit_bl",
     "async_matrix",
     "nrf52840_ble",
     "split",
+    "storage",
   ]
 }
 

@@ -38,7 +38,7 @@ No LShift _ _
 
 [[keymap.layer]]  # layer 2: Ext
 keys = """
-Escape MediaPrevTrack MediaPlayPause MediaNextTrack Tab   Home PageDown PageUp End CapsLock
+Escape MediaPrevTrack MediaPlayPause MediaNextTrack Tab   Home PageDown PageUp End No
 OSM(LAlt) OSM(LGui) OSM(LShift) OSM(LCtrl) RAlt   Left Down Up Right No
 WM(Z, LGui) WM(X, LGui) WM(C, LGui) WM(V, LGui) WM(Space, LAlt)   WM(Backspace, LAlt) Backspace WM(Backspace, LGui) _ _
 _ LCtrl Enter No
@@ -48,7 +48,7 @@ _ LCtrl Enter No
 keys = """
 Bootloader No No User8 User0   User3 No Macro(0) No Bootloader
 No MediaPlayPause No No User1   User4 No No BrightnessDown BrightnessUp
-AudioMute No PrintScreen No User2   User5 No AudioMute AudioVolDown AudioVolUp
+AudioMute CapsLock PrintScreen No User2   User5 No AudioMute AudioVolDown AudioVolUp
 No No No No
 """
 
@@ -134,3 +134,9 @@ direct_pins = [
 split_peripherals_num = 2
 ble_profiles_num = 6
 
+[storage]
+enabled = true
+
+[host]
+vial_enabled = false
+rynk_enabled = false

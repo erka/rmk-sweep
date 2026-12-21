@@ -19,10 +19,10 @@ use xz2::read::XzEncoder;
 
 fn main() {
     // Generate vial config at the root of project
-    println!("cargo:rerun-if-changed=vial.json");
+    //println!("cargo:rerun-if-changed=vial.json");
     println!("cargo:rerun-if-changed=keyboard.toml");
 
-    generate_vial_config();
+    // generate_vial_config();
 
     // Put `memory.x` in our output directory and ensure it's
     // on the linker search path.
@@ -56,6 +56,7 @@ fn main() {
     println!("cargo:rustc-linker=flip-link");
 }
 
+#[allow(unused)]
 fn generate_vial_config() {
     // Generated vial config file
     let out_file = Path::new(&env::var_os("OUT_DIR").unwrap()).join("config_generated.rs");
